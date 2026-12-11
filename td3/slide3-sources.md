@@ -28,6 +28,6 @@ Il y a une ligne par chiffre de la slide. Toutes les commandes se lancent depuis
 
 | Vérifié par | Lien suivi | Valeur trouvée | Conforme |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Casimir (paire B) | Coût d'une erreur : [decision.md](decision.md) ligne 25, et `python td3/decision_costs.py` | 71.84 USD aux deux endroits (66.12 EUR x 1.0865) | oui |
+| Casimir (paire B) | Résultats et part connue des appels : [configuration-table.csv](configuration-table.csv) ligne 5 | `correct` 16, `incorrect` 0, `abstentions` 4, `known_subtotal_usd_ex_tax` 0.028758, `coverage` 40/60 | oui |
+| Casimir (paire B) | Prix datés : [day-prices.csv](day-prices.csv) lignes 2 et 4 | 120b 0.33 / 0.71 et qwen 0.80 / 4.00 USD par million, datés du 2026-12-02, source console.groq.com/docs/models | oui |
