@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TD 3 - Quantify and decide - three slides</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --navy: #0f2a4a; --blue: #1d4ed8; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0;
+          --soft: #f1f5f9; --ok: #15803d; --bad: #b91c1c; --na: #94a3b8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e5e7eb; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .slide { width: 1280px; height: 720px; margin: 24px auto; background: #fff; position: relative;
+           padding: 44px 64px 0; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  @media print { html, body { background: #fff; } .slide { margin: 0; } }
+  .kicker { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 600; }
+  h1 { font-size: 32px; line-height: 1.2; color: var(--navy); margin: 8px 0 0; font-weight: 700; }
+  .rule { width: 72px; height: 4px; background: var(--blue); margin: 16px 0 22px; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th { white-space: nowrap; text-align: left; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+       font-weight: 600; padding: 0 14px 10px; border-bottom: 2px solid var(--navy); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: #eff6ff; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .bar { height: 10px; background: var(--soft); border-radius: 5px; overflow: hidden; display: flex; width: 160px; }
+  .bar i { display: block; height: 100%; }
+  .g { background: var(--ok); } .r { background: var(--bad); } .n { background: var(--na); }
+  .na { color: var(--na); }
+  .row { display: flex; gap: 28px; }
+  .box { border-left: 4px solid var(--blue); background: #f8fafc; padding: 16px 20px; font-size: 19px; line-height: 1.45; }
+  .box.warn { border-color: var(--bad); background: #fef2f2; }
+  .box b.t { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin-bottom: 6px; }
+  .box.warn b.t { color: var(--bad); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+  .kpi { border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 14px 18px; }
+  .kpi .v { font-size: 30px; font-weight: 700; color: var(--navy); }
+  .kpi .l { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .kpi .s { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .legend { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 6px 0 14px; vertical-align: middle; }
+  footer { margin-top: auto; height: 46px; border-top: 1px solid var(--line); display: flex; align-items: center;
+           justify-content: space-between; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<section class="slide">
+  <div class="kicker">1 · Models compared</div>
+  <h1>Same 20 questions, six models: only gpt-oss-120b is right on all of them</h1>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Model</th><th>Route</th><th class="num">Correct</th><th></th><th class="num">Price in / out, USD per M tokens</th></tr>
+    <tr class="hl"><td>gpt-oss-120b</td><td>Groq</td><td class="num">20 of 20</td><td><div class="bar"><i class="g" style="width:100%"></i></div></td><td class="num">0.33 / 0.71</td></tr>
+    <tr><td>Day model <span class="sub">ling-3.0-flash, replay</span></td><td>OpenRouter</td><td class="num">18 of 20</td><td><div class="bar"><i class="g" style="width:90%"></i><i class="r" style="width:10%"></i></div></td><td class="num na">N/A, no endpoint</td></tr>
+    <tr><td>gpt-oss-20b</td><td>Groq</td><td class="num">17 of 20</td><td><div class="bar"><i class="g" style="width:85%"></i><i class="r" style="width:15%"></i></div></td><td class="num">0.17 / 0.36</td></tr>
+    <tr><td>qwen3.8-27b</td><td>Groq</td><td class="num">15 of 20</td><td><div class="bar"><i class="g" style="width:75%"></i><i class="r" style="width:25%"></i></div></td><td class="num">0.80 / 4.00</td></tr>
+    <tr><td>dots-3-note</td><td>OpenRouter, free</td><td class="num">13 of 20</td><td><div class="bar"><i class="g" style="width:65%"></i><i class="r" style="width:35%"></i></div></td><td class="num na">N/A, no paid route</td></tr>
+    <tr><td>north-mini-code</td><td>OpenRouter, free</td><td class="num">12 of 20</td><td><div class="bar"><i class="g" style="width:60%"></i><i class="r" style="width:40%"></i></div></td><td class="num na">N/A, no paid route</td></tr>
+  </table>
+  <div class="box" style="margin-top:22px"><b class="t">Cause of the failures</b>
+    Every failure is on <b>customer age</b> ("exactly 25 years old"): wrong birth window, a bound off by one day, invalid SQL.
+    No model made an error on period or product questions.</div>
+  <footer><span>Sources: traces-td1.csv · td3/traces-day-model.csv · td3/day-prices.csv (prices of 2026-12-02)</span><span>Observed on this batch of 20 questions only · 1/3</span></footer>
+</section>
+
+<!-- Slide 2 -->
+<section class="slide">
+  <div class="kicker">2 · Quorum and wrong consensus</div>
+  <h1>The vote never returned a wrong value, but agreement is not proof</h1>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Vote</th><th class="num">Correct</th><th class="num">Wrong</th><th class="num">No answer</th><th></th></tr>
+    <tr><td>2-of-3, TD 2 panel <span class="sub">120b, north, qwen</span></td><td class="num">16 of 20</td><td class="num">0 of 20</td><td class="num">4 of 20</td><td><div class="bar" style="width:220px"><i class="g" style="width:80%"></i><i class="n" style="width:20%"></i></div></td></tr>
+    <tr class="hl"><td>2-of-3 with the day model <span class="sub">120b, 20b, day model</span></td><td class="num">20 of 20</td><td class="num">0 of 20</td><td class="num">0 of 20</td><td><div class="bar" style="width:220px"><i class="g" style="width:100%"></i></div></td></tr>
+    <tr><td>3-of-5, all TD 1 models</td><td class="num">15 of 20</td><td class="num">0 of 20</td><td class="num">5 of 20</td><td><div class="bar" style="width:220px"><i class="g" style="width:75%"></i><i class="n" style="width:25%"></i></div></td></tr>
+  </table>
+  <div class="legend"><span class="g"></span>correct<span class="r"></span>wrong<span class="n"></span>no answer: no majority, sent to a person</div>
+  <div class="row" style="margin-top:22px">
+    <div class="box" style="flex:1"><b class="t">With the day model</b>
+      The 4 questions without an answer (C09, C10, C15, C17) are now answered: the day model joins 120b on the right value.
+      An abstention is not a detected error.</div>
+    <div class="box warn" style="flex:1"><b class="t">Wrong consensus: C11</b>
+      north and dots both return <b>0</b> instead of 446,690, for two different bugs.
+      A vote cannot catch this. A deterministic check (reference SQL) can.</div>
+  </div>
+  <footer><span>Sources: td3/configuration-table.csv · td3/configuration-table-per-question.csv · td2/B-consensus/README.md</span><span>Observed on this batch of 20 questions only · 2/3</span></footer>
+</section>
+
+<!-- Slide 3 -->
+<section class="slide">
+  <div class="kicker">3 · Recommendation · use case: a figure shown to a customer</div>
+  <h1>We recommend the TD 2 quorum: no majority means a person answers</h1>
+  <div class="rule"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Cost of an error</div><div class="v">71.84 USD</div><div class="s">complaint, fix, voucher</div></div>
+    <div class="kpi"><div class="l">Cost of no answer</div><div class="v">10.87 USD</div><div class="s">analyst, 15 min</div></div>
+    <div class="kpi"><div class="l">Tipping point</div><div class="v">14.49 USD</div><div class="s">error cost vs gpt-oss-20b alone</div></div>
+    <div class="kpi"><div class="l">Error rate, 95 %</div><div class="v">0 – 16.1 %</div><div class="s">0 of 20 wrong (Wilson)</div></div>
+  </div>
+  <div class="row">
+    <div style="flex:1.1">
+      <table>
+        <tr><th>Per question (USD)</th><th class="num">API equivalent</th><th class="num">Actual spend</th></tr>
+        <tr><td>Calls</td><td class="num na">N/A <span class="sub">north unpriced</span></td><td class="num">0.00</td></tr>
+        <tr><td>Errors · 0 of 20</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+        <tr><td>No answer · 4 of 20</td><td class="num">2.17</td><td class="num">2.17</td></tr>
+        <tr class="hl"><td>Total</td><td class="num">2.17 + N/A</td><td class="num">2.17</td></tr>
+      </table>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:14px">
+      <div class="box"><b class="t">Configuration and check</b>
+        2-of-3 vote (120b, north, qwen), k = 2. No fallback model: without a majority, an analyst answers.</div>
+      <div class="box warn"><b class="t">What this does not cover</b>
+        20 test questions, not real traffic. At 16.1 % errors, the choice no longer holds.</div>
+    </div>
+  </div>
+  <footer><span>Sources: td3/decision.md · td3/analysis.md · td3/slide3-sources.md · EUR/USD 1.0865 (2026-12-07)</span><span>Observed on this batch of 20 questions only · 3/3</span></footer>
+</section>
+
+</body>
+</html>
