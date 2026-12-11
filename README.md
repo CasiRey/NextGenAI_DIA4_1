@@ -26,19 +26,18 @@ Aucune clé n'est dans ce dépôt. Les clés `GROQ_API_KEY` et `OPENROUTER_API_K
 
 | Emplacement | Contenu |
 |---|---|
-| racine | Le kit exécutable (`skeleton-multi-llm-en.py`, `sandbox_sqlite.py`, `check_access.py`, `verify-data.py`, `atelier-*.py`, `modeles-autorises.json`, `questions-td1.json`, `schema.sql`, `data/`) et les livrables du TD 1 |
-| [`reference-td1.csv`](reference-td1.csv) | Les 20 requêtes de référence et leurs valeurs (R1) |
-| [`traces-td1.csv`](traces-td1.csv), [`traces-td1.jsonl`](traces-td1.jsonl) | Les 5 lots fusionnés : 101 tentatives pour 100 cellules (R2) |
-| [`model-question-comparison-en.csv`](model-question-comparison-en.csv) | Une ligne finale par modèle et question, avec la cause de chaque échec (R3) |
-| [`five-model-summary-en.csv`](five-model-summary-en.csv) | Les 5 modèles : indice public, prix datés et sourcés, accès, résultats par famille |
-| [`prompts-en.md`](prompts-en.md) | Le prompt système et le modèle de question, tels qu'envoyés |
-| [`traces/`](traces/) | Les traces brutes de chaque opérateur (`traces-X.csv`, `state-X.jsonl`, X de A à E), jamais modifiées |
-| [`notes/`](notes/) | L'analyse de chaque lot (`analyse-role-X.md`) et les notes d'accès |
-| [`resultats/`](resultats/) | Le tableau croisé modèles × questions (une vue de la comparaison) |
-| [`outils/`](outils/) | Les scripts du groupe (fusion, comparaison, tableau croisé, vérification des références) |
-| [`reports/`](reports/) | Le rapport de chaque séance |
+| [`td1/`](td1/) | Index du TD 1 : ses livrables restent à la racine (voir ci-dessous), où les scripts du kit les lisent |
+| [`td2/`](td2/) | Le TD 2, un dossier par étape : [`A-quorum/`](td2/A-quorum/), [`B-consensus/`](td2/B-consensus/), [`C-routing/`](td2/C-routing/), chacun avec son README et ses relectures |
+| [`td3/`](td3/) | Le TD 3 |
+| [`reports/`](reports/) | Le rapport de chaque séance (`td1.md`, `td2.md`, `td3.md`) |
+| racine | Le kit exécutable (`skeleton-multi-llm-en.py` avec `vote_k_sur_n`, `sandbox_sqlite.py`, `check_access.py`, `verify-data.py`, `atelier-vote.py`, `atelier-routage.py`, `modeles-autorises.json`, `questions-td1.json`, `schema.sql`, `data/`) et les livrables du TD 1 |
+| [`reference-td1.csv`](reference-td1.csv) | Les 20 requêtes de référence et leurs valeurs |
+| [`traces-td1.csv`](traces-td1.csv), [`traces-td1.jsonl`](traces-td1.jsonl), [`traces/`](traces/) | Les traces du TD 1, fusionnées et brutes |
+| [`model-question-comparison-en.csv`](model-question-comparison-en.csv), [`five-model-summary-en.csv`](five-model-summary-en.csv) | Les deux synthèses du TD 1 |
+| [`prompts-en.md`](prompts-en.md) | Le prompt envoyé aux modèles |
+| [`notes/`](notes/), [`resultats/`](resultats/), [`outils/`](outils/) | Notes d'analyse, tableau croisé et scripts du groupe pour le TD 1 |
 | [`prompts-ia/`](prompts-ia/) | Réservé aux prompts d'aide au code ; à la demande de l'encadrant, ils lui sont envoyés séparément |
-| [`kit-docs/`](kit-docs/) | Les documents du kit (énoncés, protocole, guides, portefeuille, README d'origine), non modifiés |
+| [`kit-docs/`](kit-docs/) | Les documents du kit (énoncés, protocole, guides, portefeuille), non modifiés |
 
 ## Rejouer le travail depuis un clone neuf
 

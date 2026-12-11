@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """TD 2, step 1: 2-of-3 (fixed panel) versus 3-of-5 (all five TD 1 models), C01 to C20.
 
-    python3 outils/vote_table.py                 # Markdown table on stdout
-    python3 outils/vote_table.py --csv resultats/vote-td2.csv
+    python3 td2/A-quorum/vote_table.py           # Markdown table on stdout
+    python3 td2/A-quorum/vote_table.py --csv td2/A-quorum/vote-td2.csv
 
 Proposals are built exactly as atelier-vote.py does: last attempt per member,
 verdict correct/incorrect with a value -> "executed", anything else -> "error"
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]  # repository root (td2/A-quorum/ -> root)
 spec = importlib.util.spec_from_file_location("skeleton", ROOT / "skeleton-multi-llm-en.py")
 skeleton = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = skeleton

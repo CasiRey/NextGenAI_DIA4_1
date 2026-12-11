@@ -4,7 +4,7 @@
 Same job as run.sh, but with Python's built-in sqlite3 module, so it also runs
 on Windows (no bash, no sqlite3 program needed):
 
-    python td2/etape-b/run.py
+    python td2/B-consensus/run.py
 
 Writes sorties/resultats-sql.txt and sorties/verif-python.txt, and prints both.
 """

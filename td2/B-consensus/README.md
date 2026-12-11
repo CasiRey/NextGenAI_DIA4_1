@@ -7,7 +7,7 @@
 | [sql/c11-delta.sql](sql/c11-delta.sql) | La requête delta |
 | [sql/c11-dots-conditions.sql](sql/c11-dots-conditions.sql), [sql/c11-cohere-lhs.sql](sql/c11-cohere-lhs.sql) | Les tests qui isolent les clauses fautives |
 | [verif_c11.py](verif_c11.py) | Recalcul en Python sans SQL |
-| [run.py](run.py) | Rejoue tout sur `data/boutique.sqlite` avec le module `sqlite3` de Python (Windows, macOS, Linux) : `python td2/etape-b/run.py` |
+| [run.py](run.py) | Rejoue tout sur `data/boutique.sqlite` avec le module `sqlite3` de Python (Windows, macOS, Linux) : `python td2/B-consensus/run.py` |
 | [run.sh](run.sh) | Même chose en bash avec le programme `sqlite3` (Linux, macOS) |
 | [sorties/](sorties/) | Résultats obtenus |
 | [review-1.md](review-1.md), [review-2.md](review-2.md) | Relectures croisées par les autres paires |
@@ -36,7 +36,7 @@ Réponses des cinq modèles sur C11 :
 
 ### Résultat des quorums
 
-Compté à la main, puis vérifié avec `vote_k_sur_n` de la paire A (`outils/vote_table.py`, ligne C11) : mêmes décisions.
+Compté à la main, puis vérifié avec `vote_k_sur_n` de la paire A (`td2/A-quorum/vote_table.py`, ligne C11) : mêmes décisions.
 
 - 2-of-3 (120b, Cohere, Qwen) : 446 690 a 2 voix, 0 a 1 voix. Consensus sur 446 690, c'est juste. Dots n'est pas dans ce panel, donc le 0 n'a qu'une voix.
 - 3-of-5 (les 5 modèles) : 446 690 a 2 voix, 0 a 2 voix, 322 160 a 1 voix. Personne n'atteint 3, donc abstention.

@@ -4,19 +4,19 @@ DIA4, sous-groupe 4. Séance du 18/11/2026. Aucun nouvel appel réseau : tout pa
 
 ## Où trouver quoi
 
-| Étape | Code | Résultats |
-|---|---|---|
-| 1. Vote k-sur-n | `vote_k_sur_n` dans [skeleton-multi-llm-en.py](../skeleton-multi-llm-en.py), [outils/vote_table.py](../outils/vote_table.py) | [resultats/vote-td2.md](../resultats/vote-td2.md), [resultats/vote-td2.csv](../resultats/vote-td2.csv) |
-| 2. Faux consensus C11 | [td2/etape-b/](../td2/etape-b/) (requêtes SQL, scripts, relectures) | [td2/etape-b/sorties/](../td2/etape-b/sorties/) |
-| 3. Routage | [atelier-routage.py](../atelier-routage.py) (version d'origine : [atelier-routage-ancien.py](../atelier-routage-ancien.py)) | [resultats/routage-avant-td2.jsonl](../resultats/routage-avant-td2.jsonl), [resultats/routage-apres-td2.jsonl](../resultats/routage-apres-td2.jsonl) |
+| Étape | Dossier | Code | Résultats |
+|---|---|---|---|
+| 1. Vote k-sur-n | [td2/A-quorum/](../td2/A-quorum/) | `vote_k_sur_n` dans [skeleton-multi-llm-en.py](../skeleton-multi-llm-en.py), [vote_table.py](../td2/A-quorum/vote_table.py) | [vote-td2.md](../td2/A-quorum/vote-td2.md), [vote-td2.csv](../td2/A-quorum/vote-td2.csv) |
+| 2. Faux consensus C11 | [td2/B-consensus/](../td2/B-consensus/) | requêtes [sql/](../td2/B-consensus/sql/), [run.py](../td2/B-consensus/run.py), [verif_c11.py](../td2/B-consensus/verif_c11.py) | [sorties/](../td2/B-consensus/sorties/) |
+| 3. Routage | [td2/C-routing/](../td2/C-routing/) | [atelier-routage.py](../atelier-routage.py) (version d'origine : [atelier-routage-original.py](../td2/C-routing/atelier-routage-original.py)) | [routage-avant-td2.jsonl](../td2/C-routing/routage-avant-td2.jsonl), [routage-apres-td2.jsonl](../td2/C-routing/routage-apres-td2.jsonl) |
 
-Le rapport ci-dessous est le document de référence ; le dossier `td2/etape-b/` détaille l'étape 2.
+Le rapport ci-dessous est le document de référence. Chaque dossier d'étape de `td2/` contient un README qui la détaille et ses relectures croisées. `skeleton-multi-llm-en.py` et `atelier-routage.py` restent à la racine, là où l'énoncé les appelle.
 
 ## Étape 1 : le vote k-sur-n (Casimir et Lavinia)
 
-Panel 2-sur-3 : gpt-oss-120b, north-mini-code, qwen3.8-27b. Quorum 3-sur-5 : les cinq modèles du TD 1. Tableau généré par `outils/vote_table.py` avec notre `vote_k_sur_n`.
+Panel 2-sur-3 : gpt-oss-120b, north-mini-code, qwen3.8-27b. Quorum 3-sur-5 : les cinq modèles du TD 1. Tableau généré par `td2/A-quorum/vote_table.py` avec notre `vote_k_sur_n`.
 
-[tableau des votes](../resultats/vote-td2.md)
+[tableau des votes](../td2/A-quorum/vote-td2.md)
 
 **Bilan :** 2-sur-3 décide juste 16 fois et s'abstient 4 fois ; 3-sur-5 décide juste 15 fois et s'abstient 5 fois. Aucun des deux ne valide une valeur fausse. Toutes les abstentions portent sur des questions avec un filtre d'âge.
 
@@ -37,7 +37,7 @@ Seul cas du lot : sur C11, north-mini-code et Dots renvoient tous deux 0 (réfé
 - Dots : `birth_date = '2001-12-01'` (un seul jour au lieu d'une année, personne n'est né ce jour-là) et un filtre sur la date de commande absent de la question (aucune commande en décembre).
 - Requête delta : 6 clients (C001, C002, C003, C006, C008, C009) pour exactement 446 690 centimes, recalculés aussi en Python sans SQL.
 
-Détail, requêtes et sorties : [td2/etape-b/README.md](../td2/etape-b/README.md). Pour rejouer : `python td2/etape-b/run.py`.
+Détail, requêtes et sorties : [td2/B-consensus/README.md](../td2/B-consensus/README.md). Pour rejouer : `python td2/B-consensus/run.py`.
 
 
 ## Étape 3 : la règle de routage (Casimir, Augustin et Basile)
@@ -70,10 +70,10 @@ Repli : modèle éligible suivant le moins cher ; sinon, attente de la recharge 
 
 ### Le simulateur, avant et après
 
-**Avant** (kit d'origine, [resultats/routage-avant-td2.jsonl](../resultats/routage-avant-td2.jsonl)) : trois ressources fictives (small-free, senior-subscription, senior-api), choisies par niveau de capacité.
-La version d’origine est conservée dans atelier-routage-ancien.py
+**Avant** (kit d'origine, [td2/C-routing/routage-avant-td2.jsonl](../td2/C-routing/routage-avant-td2.jsonl)) : trois ressources fictives (small-free, senior-subscription, senior-api), choisies par niveau de capacité.
+La version d'origine du kit est conservée dans [td2/C-routing/atelier-routage-original.py](../td2/C-routing/atelier-routage-original.py).
 
-**Après** ([atelier-routage.py](../atelier-routage.py), sortie dans [resultats/routage-apres-td2.jsonl](../resultats/routage-apres-td2.jsonl)) : les 5 modèles du TD 1, plus la route payante de 120b. Un modèle est éligible sur une famille s'il y a fait 100 % au TD 1 ; la demande porte une famille et un usage ; chaque `reason` cite les cellules du TD 1. L'ordre des branches de `choose` est inchangé.
+**Après** ([atelier-routage.py](../atelier-routage.py), sortie dans [td2/C-routing/routage-apres-td2.jsonl](../td2/C-routing/routage-apres-td2.jsonl)) : les 5 modèles du TD 1, plus la route payante de 120b. Un modèle est éligible sur une famille s'il y a fait 100 % au TD 1 ; la demande porte une famille et un usage ; chaque `reason` cite les cellules du TD 1. L'ordre des branches de `choose` est inchangé.
 
 | Scénario | Décision | Ressource | Contrôle |
 |---|---|---|---|

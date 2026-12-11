@@ -2,7 +2,7 @@
 """TD 2 and TD 3: read the decisions of a routing rule, then adapt it to your own.
 
 ADAPTED IN TD 2 by sub-group DIA4-4 (the original kit version is in Git history
-and its output in resultats/routage-avant-td2.jsonl). No API call, no key.
+and its output in td2/C-routing/routage-avant-td2.jsonl). No API call, no key.
 
 Resources are the five TD 1 models, plus the paid OpenRouter route of
 gpt-oss-120b as a last resort. Eligibility for a family = 100% correct on that
