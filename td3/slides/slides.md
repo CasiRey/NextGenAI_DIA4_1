@@ -3,9 +3,12 @@ marp: true
 paginate: true
 size: 16:9
 style: |
-  section { font-size: 21px; }
-  table { font-size: 16px; }
-  h1 { font-size: 32px; }
+  section { font-size: 19px; padding: 34px 48px; line-height: 1.3; }
+  table { font-size: 15px; }
+  th, td { padding: 3px 8px; }
+  h1 { font-size: 30px; margin-bottom: 10px; }
+  ul { margin: 6px 0; }
+  p { margin: 6px 0; }
 ---
 
 # 1. Models compared on the same 20 questions
